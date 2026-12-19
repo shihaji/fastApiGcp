@@ -8,7 +8,7 @@ app=FastAPI()
 
 @app.get("/")
 def home():
-    return {"message":"Insurance Page"}
+    return {"message":"Insurance Page Created"}
 
 
 @app.get("/health")
