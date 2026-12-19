@@ -1,0 +1,38 @@
+
+steps:
+  # Build Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'build'
+      - '-t'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/fastapirepo/fastapidemo:$BUILD_ID'
+      - '.'
+
+  # Push Docker image
+  - name: 'gcr.io/cloud-builders/docker'
+    args:
+      - 'push'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/fastapirepo/fastapidemo:$BUILD_ID'
+
+  # Deploy to Cloud Run
+  - name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+    entrypoint: 'gcloud'
+    args:
+      - 'run'
+      - 'deploy'
+      - 'fastapidemo'
+      - '--image'
+      - 'asia-south1-docker.pkg.dev/$PROJECT_ID/fastapirepo/fastapidemo:$BUILD_ID'
+      - '--region'
+      - 'asia-south1'
+      - '--platform'
+      - 'managed'
+      - '--service-account'
+      - 'fastapiservice@$PROJECT_ID.iam.gserviceaccount.com'
+      - '--allow-unauthenticated'
+
+images:
+  - 'asia-south1-docker.pkg.dev/$PROJECT_ID/fastapirepo/fastapidemo:$BUILD_ID'
+
+options:
+  logging: CLOUD_LOGGING_ONLY

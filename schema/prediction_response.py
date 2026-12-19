@@ -1,0 +1,8 @@
+from pydantic import BaseModel,Field
+from typing import Dict
+
+class PredictionResponse(BaseModel):
+    predicted_category:str=Field(...,description="The predicted category",example="High")
+    confidence:float=Field(...,description="Models confidence score for the predicted class range 0-9",example=0.85)
+    class_probabilites:Dict[str,float]=Field(...,description="Probability distribution across all classes",example={"low":0.01,"medium":0.15,'high':0.84})
+
